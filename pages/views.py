@@ -51,8 +51,14 @@ def venues(request):
     paginator = Paginator(venues, 4)
     page = request.GET.get('page')
     paged_vanues = paginator.get_page(page)
+    city_search = Venue.objects.values_list('city', flat=True).distinct()
+    state_search = Venue.objects.values_list('state', flat=True).distinct()
+    guests_search = Venue.objects.values_list('guests', flat=True).distinct()
     data = {
         'venues' : paged_vanues,
+        'city_search' : city_search,
+        'state_search' : state_search,
+        'guests_search' : guests_search,
     }
     return render(request, 'pages/venues.html', data)
 
@@ -65,11 +71,38 @@ def venue_detail(request, id):
 
 def search(request):
     venues = Venue.objects.order_by('-created_date')
+    city_search = Venue.objects.values_list('city', flat=True).distinct()
+    state_search = Venue.objects.values_list('state', flat=True).distinct()
+    guests_search = Venue.objects.values_list('guests', flat=True).distinct()
     if 'keyword' in request.GET:
         keyword = request.GET['keyword']
         if keyword:
             venues = venues.filter(description__icontains=keyword)
+
+    if 'city' in request.GET:
+        city = request.GET['city']
+        if city:
+            venues = venues.filter(city__iexact=city)
+
+    if 'state' in request.GET:
+        state = request.GET['state']
+        if state:
+            venues = venues.filter(state__iexact=state)
+    
+    if 'guests' in request.GET:
+        guests = request.GET['guests']
+        if guests:
+            venues = venues.filter(guests__iexact=guests)
+
+    if 'min_price_per_plate' in request.GET:
+        min_price_per_plate = request.GET['min_price_per_plate']
+        max_price_per_plate = request.GET['max_price_per_plate']
+        if max_price_per_plate:
+           venues = venues.filter(price_per_plate__gte=min_price_per_plate, price_per_plate__lte=max_price_per_plate)
     data = {
         'venues' : venues,
+        'city_search' : city_search,
+        'state_search' : state_search,
+        'guests_search' : guests_search,
     }
     return render(request, 'pages/search.html', data)

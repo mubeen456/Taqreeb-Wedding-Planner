@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% block title %} | {{ single_venue.venue_title }} {% endblock %}
+
 {% block content %}
 
 {% load static %}
@@ -160,9 +162,9 @@
                 <div class="sidebar-right">
                     <!-- Advanced search start -->
                     <div class="widget advanced-search d-none-992">
-                        <button class="btn btn-outline-danger bomd btn-block btn-lg" data-toggle="modal" data-target="#inquiryModal">Send message</button>
-
-
+                        {% if user.is_authenticated %}
+                        <button class="btn btn-outline-danger bomd btn-block btn-lg" data-toggle="modal" data-target="#inquiryModal">Book Now !</button>
+                        {% endif %}
                         <br>
                         <h3 class="sidebar-title">Refine Your Search</h3>
                         <ul>
@@ -196,15 +198,20 @@
                         <div class="modal-content">
                           <div class="contact-dealer modal-header">
                             <!-- <h5 class="modal-title" id="inquiryModalLabel">Contact Dealer</h5> -->
-                            <img src="img/logos/logo-black-white.png">
                             <button type="button" class="close" data-dismiss="modal">
                               <span>&times;</span>
                             </button>
                           </div>
                           <div class="modal-body">
-                            <form action="#">
+                            <form action="{% url 'payment' %}" method="POST">
+                                {% include 'includes/messages.html' %}
+                                {% csrf_token %}
+                                {% if user.is_authenticated %}
+                                <input type="hidden" name="user_id" value="11">
+                                {% endif %}
+                                <input type="hidden" name="venue_id" value="{{single_venue.id}}">
                                 <div class="form-group">
-                                  <label for="name" class="col-form-label">Hello, My Name is</label>
+                                  <label for="name" class="col-form-label">Personal Information</label>
                                   <div class="row">
                                     <div class="col">
                                       <input type="text" name="first_name" class="form-control" placeholder="First Name" required>
@@ -214,17 +221,8 @@
                                     </div>
                                   </div>
                                 </div>
-                                  <div class="form-group">
-                                      <select class="form-control" id="sel1" name="customer_need">
-                                        <option value="I'm interested in this">I'm interested in this</option>
-                                        <option value="I'd like to know your best price for this">I'd like to know your best price for this</option>
-                                        <option value="I'd like to test drive this">I'd like to test drive this</option>
-                                        <option value="I'd like a history report for this">I'd like a history report for this</option>
-                                      </select>
-                                    </div>
-                                
                                 <div class="form-group">
-                                  <input type="text" name="car_title" class="form-control" value="LAMBORGHINI HURACÁN." readonly>
+                                  <input type="text" name="venue_title" class="form-control" value="{{ single_venue.venue_title }}" readonly>
                                 </div>
                                
                                 <div class="form-group">
@@ -234,11 +232,22 @@
                                       <input type="text" name="city" class="form-control" placeholder="City" required>
                                     </div>
                                     <div class="col">
-                                      <input type="text" name="state" class="form-control" placeholder="State" required>
-                                    </div>
+                                        <input type="text" name="state" class="form-control" placeholder="State" required>
+                                      </div>
                                   </div>
                                 </div>
 
+                                <div class="form-group">
+                                    <label for="name" class="col-form-label">Bookimg Information</label>
+                                    <div class="row">
+                                      <div class="col">
+                                        <input type="date" name="event_date" class="form-control" required>
+                                      </div>
+                                      <div class="col">
+                                          <input type="text" name="amount" class="form-control" placeholder="Amount" required>
+                                        </div>
+                                    </div>
+                                  </div>
                                 <div class="form-group">
                                   <div class="row">
                                     <div class="col">
@@ -251,13 +260,29 @@
                                     </div>
                                   </div>
                                 </div>
-
-                                <div class="form-group">
-                                  <label for="message" class="col-form-label">Add comments</label>
-                                  <textarea name="message" class="form-control" placeholder="Enter your message here (optional)"></textarea>
-                                </div>
                                 <hr>
-                                <input type="submit" value="Send" class="btn btn-block btn-danger">
+                                <center style="color: green;"> Card Details </center>
+                                <br>
+                                <div class="form-group">
+                                    <input type="text"  class="form-control" value="" placeholder="Name on card"> 
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" class="form-control" value="" placeholder="0000-0000-0000-0000"> 
+                                </div>
+                                <div class="form-group">
+                                    <div class="row">
+                                      <div class="col">
+                                        <label for="date" class="col-form-label">Expiry Date</label>
+                                        <input type="date"  class="form-control">
+                                      </div>
+                                      <div class="col">
+                                        <label for="cvv" class="col-form-label">CVV</label>
+                                        <input type="text" class="form-control" placeholder="xxx" >
+                                      </div>
+                                    </div>
+                                  </div>
+                                <hr>
+                                <input type="submit" value="Make Payment" class="btn btn-block btn-danger">
                             </form>
                           </div>
                         </div>

@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'django_bootstrap_icons',
     'pages.apps.PagesConfig',
     'accounts.apps.AccountsConfig',
+    'bookings.apps.BookingsConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -142,6 +143,13 @@ STATICFILES_DIRS = [
 #media
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 MEDIA_URL = '/media/'
+
+
+#messages 
+from django.contrib.messages import constants as messages
+MESSAGE_TAGS = {
+    messages.ERROR: 'danger',
+}
 
 
 # Default primary key field type

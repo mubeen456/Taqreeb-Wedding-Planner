@@ -1,7 +1,9 @@
 from ast import keyword
 import imp
-from django.shortcuts import render, get_object_or_404
-from .models import Team, Venue, Photographer, Service
+from django.contrib import messages, auth
+from django.contrib.auth.models import User
+from django.shortcuts import redirect, render, get_object_or_404
+from .models import Contact, Team, Venue, Photographer, Service
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 
 # Create your views here.
@@ -44,6 +46,17 @@ def photos(request):
     return render(request, 'pages/photos.html')
 
 def contact(request):
+    if request.method == 'POST':
+        name = request.POST['name']
+        email = request.POST['email']
+        subject = request.POST['subject']
+        phone = request.POST['phone']
+        message = request.POST['message']
+
+        contact = Contact(name=name, email=email, subject=subject, phone=phone, message=message)
+        contact.save()
+        messages.success(request, 'Thankyou for contacting us. we will get back to you soon !')
+        return redirect('contact')
     return render(request, 'pages/contact.html')
 
 def venues(request):

@@ -1,3 +1,4 @@
+from email import message
 from statistics import mode
 from django.db import models
 from datetime import datetime
@@ -19,6 +20,21 @@ class Team (models.Model):
 
     def __str__(self):
         return self.first_name
+
+############################################################################################
+
+class Contact (models.Model):
+    name = models.CharField(max_length=255)
+    email = models.CharField(max_length=255)
+    phone = models.IntegerField()
+    subject = models.CharField(max_length=255)
+    message = models.TextField(max_length=500, blank=True)
+    created_date = models.DateTimeField(default=datetime.now, blank=True)
+
+    def __str__(self):
+        return self.name
+
+#############################################################################################
 
 class Service (models.Model):
     service_name = models.CharField(max_length=255)

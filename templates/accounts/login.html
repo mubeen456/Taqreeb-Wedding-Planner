@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% block title %} | Login  {% endblock %}
+
 {% block content %}
 
 {% load static %}
@@ -30,11 +32,12 @@
                         </a>
                     </div>
                     <h3>Sign into your account</h3>
+                    {% include 'includes/messages.html' %}
                     <form action="{% url 'login' %}" method="POST">
                         {% csrf_token %}
                         <div class="form-group form-box">
-                            <input type="email" name="email" class="input-text" placeholder="Email Address" required>
-                            <i class="flaticon-mail"></i>
+                            <input type="text" name="username" class="input-text" placeholder="Email Address" required>
+                            <i class="flaticon-user"></i>
                         </div>
                         <div class="form-group form-box">
                             <input type="password" name="password" class="input-text" placeholder="Password" required>
@@ -43,14 +46,14 @@
                         <div class="form-group mb-0 clearfix">
                             <button type="submit" class="btn-md btn-theme float-left">Login</button>
                         </div>
-                        <div class="extra-login clearfix">
+                        <!-- <div class="extra-login clearfix">
                             <span>Or Login With</span>
                         </div>
                         <div class="clearfix"></div>
                         <ul class="social-list">
                             <li><a href="#" class="facebook-bg"><i class="fa fa-facebook facebook-i"></i><span>Facebook</span></a></li>
                             <li><a href="#" class="google-bg"><i class="fa fa-google google-i"></i><span>Google</span></a></li>
-                        </ul>
+                        </ul> -->
                     </form>
                     <p>Don't have an account? <a href="{% url 'register' %}" class="thembo"> Register here</a></p>
                 </div>

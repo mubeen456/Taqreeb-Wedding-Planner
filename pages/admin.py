@@ -1,6 +1,6 @@
 from os import O_NONBLOCK
 from django.contrib import admin
-from .models import Team, Venue, Photographer, Caterer, Service
+from .models import Team, Venue, Photographer, Caterer, Service, Contact
 from django.utils.html import format_html
 
 # Register your models here.
@@ -31,10 +31,16 @@ class VenueAdmin(admin.ModelAdmin):
     list_editable = ('is_featured',)
     list_filter = ('city', 'state')
 
+class ContactAdmin(admin.ModelAdmin):
+    list_display = ('id', 'name', 'email','subject', 'message' , 'created_date')
+    list_display_links = ('id','name')
+    search_fields = ('name',)
+
 
 admin.site.register(Team, TeamAdmin)
 admin.site.register(Service, ServiceAdmin)
 admin.site.register(Venue, VenueAdmin)
 admin.site.register(Photographer)
 admin.site.register(Caterer)
+admin.site.register(Contact, ContactAdmin)
 

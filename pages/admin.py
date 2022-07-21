@@ -1,0 +1,40 @@
+from os import O_NONBLOCK
+from django.contrib import admin
+from .models import Team, Venue, Photographer, Caterer, Service
+from django.utils.html import format_html
+
+# Register your models here.
+
+class TeamAdmin(admin.ModelAdmin):
+    def thumbnail(self, object):
+        return format_html('<img src="{}" width="40" height="40" style="border-radius: 10px;" />'.format(object.photo.url))
+
+    thumbnail.short_description = 'photo'
+    list_display = ('id', 'thumbnail', 'first_name', 'designation', 'created_date')
+    list_display_links = ('id','first_name',)
+    search_fields = ('first_name', 'designation')
+    list_filter= ('designation',)
+
+class ServiceAdmin(admin.ModelAdmin):
+    list_display = ('id', 'service_name', 'created_date')
+    list_display_links = ('id','service_name',)
+    search_fields = ('service_name',)
+
+class VenueAdmin(admin.ModelAdmin):
+    def thumbnail(self, object):
+        return format_html('<img src="{}" width="40" height="40" style="border-radius: 5px;" />'.format(object.venue_photo.url))
+
+    thumbnail.short_description = 'venue photo'
+    list_display = ('id', 'thumbnail','venue_title', 'city', 'state', 'created_date', 'is_featured')
+    list_display_links = ('venue_title', 'thumbnail' )
+    search_fields = ('city', 'venue_title', 'state')
+    list_editable = ('is_featured',)
+    list_filter = ('city', 'state')
+
+
+admin.site.register(Team, TeamAdmin)
+admin.site.register(Service, ServiceAdmin)
+admin.site.register(Venue, VenueAdmin)
+admin.site.register(Photographer)
+admin.site.register(Caterer)
+

@@ -2,6 +2,8 @@
 
 {% block title %} | Testimonials {% endblock %}
 
+{% load static %}
+
 {% block content %}
 
 <!-- Sub banner start -->
@@ -17,6 +19,36 @@
     </div>
 </div>
 <!-- Sub Banner end -->
+
+<!-- Testimonial center strat -->
+<div class="about-car content-area-5">
+    <div class="container">
+        <div class="row">
+            {% for reviews in reviews %}
+            <div class="col-xl-5 col-lg-6 my-2">
+                <div class="about-car-photo">
+                    <div id="carDetailsSlider" class="carousel car-details-sliders slide">
+                        <!-- main slider carousel items -->
+                        <div class="carousel-inner">
+                            <div class="active item carousel-item" data-slide-number="0">
+                                <img src="{{reviews.photo.url}}" class="img-fluid" alt="slider-car">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-7 col-lg-6 align-self-center">
+                <div class="best-used-car">
+                    <h3>{{ reviews.bride_name }} & {{ reviews.groom_name }} - <span>{{ reviews.city }}</span></h3>
+                    <p>{{ reviews.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    
+    </div>
+</div>
+<!-- Testimonial center end -->
 
 
 {% endblock %}

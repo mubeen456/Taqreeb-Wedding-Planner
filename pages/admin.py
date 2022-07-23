@@ -1,6 +1,6 @@
 from os import O_NONBLOCK
 from django.contrib import admin
-from .models import Team, Venue, Photographer, Caterer, Service, Contact
+from .models import Team, Venue, Photographer, Caterer, Service, Contact, Review, Image
 from django.utils.html import format_html
 
 # Register your models here.
@@ -36,6 +36,23 @@ class ContactAdmin(admin.ModelAdmin):
     list_display_links = ('id','name')
     search_fields = ('name',)
 
+class ReviewAdmin(admin.ModelAdmin):
+    def thumbnail(self, object):
+        return format_html('<img src="{}" width="40" height="40" style="border-radius: 10px;" />'.format(object.photo.url))
+    thumbnail.short_description = 'photo'
+    list_display = ('id', 'thumbnail', 'bride_name', 'groom_name', 'city', 'description', 'created_date', 'is_featured' )
+    list_display_links = ('id','bride_name', 'groom_name')
+    search_fields = ('city', 'bride_name', 'groom_name', 'city')
+    list_editable = ('is_featured',)
+
+class ImageAdmin(admin.ModelAdmin):
+    def thumbnail(self, object):
+        return format_html('<img src="{}" width="40" height="40" style="border-radius: 10px;" />'.format(object.photo.url))
+    thumbnail.short_description = 'photo'
+    list_display = ('id', 'thumbnail', 'title', 'created_date', 'is_featured')
+    list_display_links = ('id','title')
+    search_fields = ('title',)
+    list_editable = ('is_featured',)
 
 admin.site.register(Team, TeamAdmin)
 admin.site.register(Service, ServiceAdmin)
@@ -43,4 +60,5 @@ admin.site.register(Venue, VenueAdmin)
 admin.site.register(Photographer)
 admin.site.register(Caterer)
 admin.site.register(Contact, ContactAdmin)
-
+admin.site.register(Review, ReviewAdmin)
+admin.site.register(Image, ImageAdmin)

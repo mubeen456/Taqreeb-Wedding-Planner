@@ -3,7 +3,7 @@ import imp
 from django.contrib import messages, auth
 from django.contrib.auth.models import User
 from django.shortcuts import redirect, render, get_object_or_404
-from .models import Contact, Team, Venue, Photographer, Service
+from .models import Contact, Team, Venue, Photographer, Service, Review, Image
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 
 # Create your views here.
@@ -40,10 +40,18 @@ def services(request):
     return render(request, 'pages/services.html', data)
 
 def testimonials(request):
-    return render(request, 'pages/testimonials.html')
+    reviews = Review.objects.all().filter(is_featured=True)
+    data = {
+        'reviews' : reviews,
+    }
+    return render(request, 'pages/testimonials.html', data)
 
 def photos(request):
-    return render(request, 'pages/photos.html')
+    images = Image.objects.all().filter(is_featured=True)
+    data = {
+        'images' : images,
+    }
+    return render(request, 'pages/photos.html', data)
 
 def contact(request):
     if request.method == 'POST':

@@ -7870,7 +7870,7 @@ table {
 }
 
 .red-plate {
-    background: #f0151f
+    background: #f34c68
 }
 
 .green-light-plate {
@@ -8168,7 +8168,7 @@ table {
         top: 49px;
         z-index: 9999;
         width: 100%;
-        background: rgba(12,12,12,0.1);
+        background: #f34c68;
     }
 
     .mh-4{
@@ -9736,7 +9736,7 @@ input, input::-webkit-input-placeholder, textarea::-webkit-input-placeholder{
         color: #495057 !important;
 }
 .contact-dealer.modal-header{
-    background: #f0151f !important;
+    background: #f34c68 !important;
 }
 .contact-dealer.modal-header img{
     width: 75% !important;
@@ -9748,7 +9748,7 @@ input, input::-webkit-input-placeholder, textarea::-webkit-input-placeholder{
     padding-right: 20px;
     margin-bottom: 0;
     line-height: 49px;
-    color: #f0151f;
+    color: #f34c68;
 }
 .ratings-2 .cartype{
     font-weight: 600;
@@ -9756,12 +9756,12 @@ input, input::-webkit-input-placeholder, textarea::-webkit-input-placeholder{
     padding-right: 20px;
     margin-bottom: 0;
     line-height: 49px;
-    color: #f0151f;
+    color: #f34c68;
 }
 
 
 a.nav-link.active{
-  color: #f0151f !important;
+  color: #f34c68 !important;
 }
 
 .tabbing-box .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active{

@@ -1,6 +1,7 @@
 from django.shortcuts import redirect, render
 from django.contrib import messages, auth
 from django.contrib.auth.models import User
+from bookings.models import Booking
 
 # Create your views here.
 
@@ -54,7 +55,11 @@ def register(request):
         return render(request, 'accounts/register.html')
 
 def dashboard(request):
-    return render(request, 'accounts/dashboard.html')
+    payments = Booking.objects.order_by('-created_date').filter(user_id=request.user.id)
+    data = {
+        'payments' : payments,
+    }
+    return render(request, 'accounts/dashboard.html', data)
 
 def logout(request):
     if request.method == 'POST':

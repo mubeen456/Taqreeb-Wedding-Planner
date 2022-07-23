@@ -139,4 +139,26 @@ class Caterer (models.Model):
 
 ################################################################################################
 
+class Review (models.Model):
+    bride_name = models.CharField(max_length=50)
+    groom_name = models.CharField(max_length=50)
+    city = models.CharField(max_length=50)
+    photo = models.ImageField(upload_to='photos/%y/%m/%d/')
+    description = models.TextField(max_length=1000)
+    is_featured = models.BooleanField(default=False)
+    created_date = models.DateTimeField(default=datetime.now, blank=True)
 
+    def __str__(self):
+        return self.bride_name
+
+###############################################################################################
+
+
+class Image (models.Model):
+    title = models.CharField(max_length=100)
+    photo = models.ImageField(upload_to='photos/%y/%m/%d/')
+    is_featured = models.BooleanField(default=False)
+    created_date = models.DateTimeField(default=datetime.now, blank=True)
+
+    def __str__(self):
+        return self.title

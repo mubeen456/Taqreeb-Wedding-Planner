@@ -164,6 +164,8 @@
                     <div class="widget advanced-search d-none-992">
                         {% if user.is_authenticated %}
                         <button class="btn btn-outline-danger bomd btn-block btn-lg" data-toggle="modal" data-target="#inquiryModal">Book Now !</button>
+                        {% else %}
+                        .
                         {% endif %}
                         <br>
                         <h3 class="sidebar-title">Refine Your Search</h3>
@@ -207,22 +209,25 @@
                                 {% include 'includes/messages.html' %}
                                 {% csrf_token %}
                                 {% if user.is_authenticated %}
-                                <input type="hidden" name="user_id" value="11">
+                                <input type="hidden" name="user_id" value="{{user.id}}">
+                                {% else %}
+                                <input type="hidden" name="user_id" value="0">
                                 {% endif %}
                                 <input type="hidden" name="venue_id" value="{{single_venue.id}}">
+                                <input type="hidden" name="guests" value="{{single_venue.guests}}">
                                 <div class="form-group">
                                   <label for="name" class="col-form-label">Personal Information</label>
                                   <div class="row">
                                     <div class="col">
-                                      <input type="text" name="first_name" class="form-control" placeholder="First Name" required>
+                                      <input type="text" name="{{user.first_name}}" class="form-control" value="{{user.first_name}}"  readonly>
                                     </div>
                                     <div class="col">
-                                      <input type="text" name="last_name" class="form-control" placeholder="Last Name" required>
+                                      <input type="text" name="{{user.last_name}}" class="form-control" value="{{user.last_name}}" readonly>
                                     </div>
                                   </div>
                                 </div>
                                 <div class="form-group">
-                                  <input type="text" name="venue_title" class="form-control" value="{{ single_venue.venue_title }}" readonly>
+                                  <input type="text" name="venue_title" class="form-control" value="{{single_venue.venue_title}}" readonly>
                                 </div>
                                
                                 <div class="form-group">
@@ -241,10 +246,10 @@
                                     <label for="name" class="col-form-label">Bookimg Information</label>
                                     <div class="row">
                                       <div class="col">
-                                        <input type="date" name="event_date" class="form-control" required>
+                                        <input type="date" name="created_date" class="form-control" required>
                                       </div>
                                       <div class="col">
-                                          <input type="text" name="amount" class="form-control" placeholder="Amount" required>
+                                          <input type="text" name="amount" class="form-control" placeholder="Amount" value="{{single_venue.price_per_plate}}" required>
                                         </div>
                                     </div>
                                   </div>
@@ -256,7 +261,7 @@
                                     </div>
                                     <div class="col">
                                         <label for="phone" class="col-form-label">or by phone at</label>
-                                      <input type="text" name="phone" placeholder="Phone Number (optional)" class="form-control">
+                                      <input type="tel" name="phone" placeholder="Phone Number (optional)" class="form-control">
                                     </div>
                                   </div>
                                 </div>

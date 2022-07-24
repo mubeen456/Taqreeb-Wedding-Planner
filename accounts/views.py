@@ -1,7 +1,7 @@
 from django.shortcuts import redirect, render
 from django.contrib import messages, auth
 from django.contrib.auth.models import User
-from bookings.models import Booking
+from orders.models import Order
 
 # Create your views here.
 
@@ -55,7 +55,7 @@ def register(request):
         return render(request, 'accounts/register.html')
 
 def dashboard(request):
-    payments = Booking.objects.order_by('-created_date').filter(user_id=request.user.id)
+    payments = Order.objects.order_by('-created_date').filter(user_id=request.user.id)
     data = {
         'payments' : payments,
     }

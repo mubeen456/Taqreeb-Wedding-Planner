@@ -1,6 +1,6 @@
 from os import O_NONBLOCK
 from django.contrib import admin
-from .models import Team, Venue, Photographer, Caterer, Service, Contact, Review, Image
+from .models import Team, Venue, Photographer, Caterer, Service, Contact, Review, Image, Decorator, Makeup, WeddingPlanner, Mehndi, Pandit, DJ, Transport
 from django.utils.html import format_html
 
 # Register your models here.
@@ -54,6 +54,69 @@ class ImageAdmin(admin.ModelAdmin):
     search_fields = ('title',)
     list_editable = ('is_featured',)
 
+class DecoratorAdmin(admin.ModelAdmin):
+    def thumbnail(self, object):
+        return format_html('<img src="{}" width="40" height="40" style="border-radius: 10px;" />'.format(object.photo.url))
+    thumbnail.short_description = 'photo'
+    list_display = ('id', 'title', 'thumbnail', 'booked_for', 'created_date', 'is_featured')
+    list_display_links = ('id','title')
+    search_fields = ('title',)
+    list_editable = ('is_featured',)
+
+class MakeupAdmin(admin.ModelAdmin):
+    def thumbnail(self, object):
+        return format_html('<img src="{}" width="40" height="40" style="border-radius: 10px;" />'.format(object.photo.url))
+    thumbnail.short_description = 'photo'
+    list_display = ('id', 'title', 'thumbnail', 'booked_for', 'created_date', 'is_featured')
+    list_display_links = ('id','title')
+    search_fields = ('title',)
+    list_editable = ('is_featured',)
+
+class WeddingPlannerAdmin(admin.ModelAdmin):
+    def thumbnail(self, object):
+        return format_html('<img src="{}" width="40" height="40" style="border-radius: 10px;" />'.format(object.photo.url))
+    thumbnail.short_description = 'photo'
+    list_display = ('id', 'title', 'thumbnail', 'booked_for', 'created_date', 'is_featured')
+    list_display_links = ('id','title')
+    search_fields = ('title',)
+    list_editable = ('is_featured',)
+
+class MehndiAdmin(admin.ModelAdmin):
+    def thumbnail(self, object):
+        return format_html('<img src="{}" width="40" height="40" style="border-radius: 10px;" />'.format(object.photo.url))
+    thumbnail.short_description = 'photo'
+    list_display = ('id', 'title', 'thumbnail', 'booked_for', 'created_date', 'is_featured')
+    list_display_links = ('id','title')
+    search_fields = ('title',)
+    list_editable = ('is_featured',)
+
+class PanditAdmin(admin.ModelAdmin):
+    def thumbnail(self, object):
+        return format_html('<img src="{}" width="40" height="40" style="border-radius: 10px;" />'.format(object.photo.url))
+    thumbnail.short_description = 'photo'
+    list_display = ('id', 'title', 'thumbnail', 'booked_for', 'created_date', 'is_featured')
+    list_display_links = ('id','title')
+    search_fields = ('title',)
+    list_editable = ('is_featured',)
+
+class DJAdmin(admin.ModelAdmin):
+    def thumbnail(self, object):
+        return format_html('<img src="{}" width="40" height="40" style="border-radius: 10px;" />'.format(object.photo.url))
+    thumbnail.short_description = 'photo'
+    list_display = ('id', 'title', 'thumbnail', 'booked_for', 'created_date', 'is_featured')
+    list_display_links = ('id','title')
+    search_fields = ('title',)
+    list_editable = ('is_featured',)
+
+class TransportAdmin(admin.ModelAdmin):
+    def thumbnail(self, object):
+        return format_html('<img src="{}" width="40" height="40" style="border-radius: 10px;" />'.format(object.photo.url))
+    thumbnail.short_description = 'photo'
+    list_display = ('id', 'title', 'thumbnail', 'booked_for', 'created_date', 'is_featured')
+    list_display_links = ('id','title')
+    search_fields = ('title',)
+    list_editable = ('is_featured',)
+
 admin.site.register(Team, TeamAdmin)
 admin.site.register(Service, ServiceAdmin)
 admin.site.register(Venue, VenueAdmin)
@@ -62,3 +125,11 @@ admin.site.register(Caterer)
 admin.site.register(Contact, ContactAdmin)
 admin.site.register(Review, ReviewAdmin)
 admin.site.register(Image, ImageAdmin)
+admin.site.register(Decorator, DecoratorAdmin)
+admin.site.register(Makeup, MakeupAdmin)
+admin.site.register(WeddingPlanner, WeddingPlannerAdmin)
+admin.site.register(Mehndi, MehndiAdmin)
+admin.site.register(Pandit, PanditAdmin)
+admin.site.register(DJ, DJAdmin)
+admin.site.register(Transport, TransportAdmin)
+

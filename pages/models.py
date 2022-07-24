@@ -4,6 +4,7 @@ from django.db import models
 from datetime import datetime
 from ckeditor.fields import RichTextField
 from multiselectfield import MultiSelectField
+from datetime import datetime
 
 # Create your models here.
 
@@ -162,3 +163,153 @@ class Image (models.Model):
 
     def __str__(self):
         return self.title
+
+#################################################################################################
+class Decorator (models.Model):
+
+    title = models.CharField(max_length=255)
+    description = models.TextField(max_length=500, blank=True)
+    photo = models.ImageField(upload_to='photos/%y/%m/%d/')
+    photo_1 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_2 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_3 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_4 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    booked_for = models.DateTimeField (default = datetime.now, blank = True)
+    featured_package_price = models.IntegerField()
+    is_featured = models.BooleanField(default=False)
+    created_date = models.DateTimeField(default=datetime.now, blank=True)
+
+    def __str__(self):
+        return self.title
+
+
+##################################################################################################
+
+
+class Makeup (models.Model):
+
+    type_choice = (
+        ('Bride', 'Bride'),
+        ('Groom', 'Groom'),
+        ('Family', 'Family'),
+    )
+
+    title = models.CharField(max_length=255)
+    description = models.TextField(max_length=500, blank=True)
+    type = MultiSelectField(choices=type_choice, max_length=255)
+    photo = models.ImageField(upload_to='photos/%y/%m/%d/')
+    photo_1 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_2 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_3 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_4 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    booked_for = models.DateTimeField (default = datetime.now, blank = True)
+    featured_package_price = models.IntegerField()
+    is_featured = models.BooleanField(default=False)
+    created_date = models.DateTimeField(default=datetime.now, blank=True)
+
+    def __str__(self):
+        return self.title
+
+
+####################################################################################################
+
+class WeddingPlanner (models.Model):
+
+    title = models.CharField(max_length=255)
+    description = models.TextField(max_length=500, blank=True)
+    photo = models.ImageField(upload_to='photos/%y/%m/%d/')
+    photo_1 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_2 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_3 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_4 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    booked_for = models.DateTimeField (default = datetime.now, blank = True)
+    featured_package_price = models.IntegerField()
+    events_completed = models.IntegerField()
+    is_featured = models.BooleanField(default=False)
+    created_date = models.DateTimeField(default=datetime.now, blank=True)
+
+    def __str__(self):
+        return self.title
+
+
+####################################################################################################
+
+class Mehndi (models.Model):
+
+    title = models.CharField(max_length=255)
+    description = models.TextField(max_length=500, blank=True)
+    photo = models.ImageField(upload_to='photos/%y/%m/%d/')
+    photo_1 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_2 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_3 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_4 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    booked_for = models.DateTimeField (default = datetime.now, blank = True)
+    featured_package_price = models.IntegerField()
+    events_completed = models.IntegerField()
+    is_featured = models.BooleanField(default=False)
+    created_date = models.DateTimeField(default=datetime.now, blank=True)
+
+    def __str__(self):
+        return self.title
+
+
+####################################################################################################
+
+class Pandit (models.Model):
+
+    title = models.CharField(max_length=255)
+    description = models.TextField(max_length=500, blank=True)
+    photo = models.ImageField(upload_to='photos/%y/%m/%d/')
+    photo_1 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_2 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_3 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_4 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    booked_for = models.DateTimeField (default = datetime.now, blank = True)
+    featured_package_price = models.IntegerField()
+    events_completed = models.IntegerField()
+    is_featured = models.BooleanField(default=False)
+    created_date = models.DateTimeField(default=datetime.now, blank=True)
+
+    def __str__(self):
+        return self.title
+
+####################################################################################################
+
+class DJ (models.Model):
+
+    title = models.CharField(max_length=255)
+    description = models.TextField(max_length=500, blank=True)
+    photo = models.ImageField(upload_to='photos/%y/%m/%d/')
+    photo_1 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_2 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_3 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_4 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    booked_for = models.DateTimeField (default = datetime.now, blank = True)
+    featured_package_price = models.IntegerField()
+    events_completed = models.IntegerField()
+    is_featured = models.BooleanField(default=False)
+    created_date = models.DateTimeField(default=datetime.now, blank=True)
+
+    def __str__(self):
+        return self.title
+
+#####################################################################################################
+
+class Transport (models.Model):
+
+    title = models.CharField(max_length=255)
+    description = models.TextField(max_length=500, blank=True)
+    photo = models.ImageField(upload_to='photos/%y/%m/%d/')
+    photo_1 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_2 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_3 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    photo_4 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    booked_for = models.DateTimeField (default = datetime.now, blank = True)
+    featured_package_price = models.IntegerField()
+    is_featured = models.BooleanField(default=False)
+    created_date = models.DateTimeField(default=datetime.now, blank=True)
+
+    def __str__(self):
+        return self.title
+
+######################################################################################################

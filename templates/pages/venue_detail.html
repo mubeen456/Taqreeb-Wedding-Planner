@@ -219,10 +219,10 @@
                                   <label for="name" class="col-form-label">Personal Information</label>
                                   <div class="row">
                                     <div class="col">
-                                      <input type="text" name="{{user.first_name}}" class="form-control" value="{{user.first_name}}"  readonly>
+                                      <input type="text" name="first_name" class="form-control" {% if user.is_authenticated %} value="{{user.first_name}}" {% endif %}  readonly>
                                     </div>
                                     <div class="col">
-                                      <input type="text" name="{{user.last_name}}" class="form-control" value="{{user.last_name}}" readonly>
+                                      <input type="text" name="last_name" class="form-control" {% if user.is_authenticated %} value="{{user.last_name}}"  {% endif %} readonly>
                                     </div>
                                   </div>
                                 </div>
@@ -246,7 +246,7 @@
                                     <label for="name" class="col-form-label">Bookimg Information</label>
                                     <div class="row">
                                       <div class="col">
-                                        <input type="date" name="created_date" class="form-control" required>
+                                        <input type="date" name="event_date" class="form-control" required>
                                       </div>
                                       <div class="col">
                                           <input type="text" name="amount" class="form-control" placeholder="Amount" value="{{single_venue.price_per_plate}}" required>
@@ -257,11 +257,11 @@
                                   <div class="row">
                                     <div class="col">
                                         <label for="name" class="col-form-label">You can reach me by email at</label>
-                                      <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+                                      <input type="email" name="email" class="form-control" {% if user.is_authenticated %} value="{{user.email}}" {% endif %} required>
                                     </div>
                                     <div class="col">
                                         <label for="phone" class="col-form-label">or by phone at</label>
-                                      <input type="tel" name="phone" placeholder="Phone Number (optional)" class="form-control">
+                                      <input type="text" name="phone" placeholder="Phone Number (optional)" class="form-control">
                                     </div>
                                   </div>
                                 </div>
@@ -269,10 +269,10 @@
                                 <center style="color: green;"> Card Details </center>
                                 <br>
                                 <div class="form-group">
-                                    <input type="text"  class="form-control" value="" placeholder="Name on card"> 
+                                    <input type="text"  class="form-control" placeholder="Name on card"> 
                                 </div>
                                 <div class="form-group">
-                                    <input type="text" class="form-control" value="" placeholder="0000-0000-0000-0000"> 
+                                    <input type="text" class="form-control"  placeholder="0000-0000-0000-0000"> 
                                 </div>
                                 <div class="form-group">
                                     <div class="row">

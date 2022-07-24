@@ -27,7 +27,7 @@ def payment(request):
         phone = request.POST['phone']
         event_date = request.POST['event_date']
         amount = request.POST['amount']
-        total_amount = int(guests)*amount
+        total_amount = int(guests)*int(amount)
         
 
         order = Order(venue_id=venue_id, venue_title=venue_title, user_id=user_id, first_name=first_name,

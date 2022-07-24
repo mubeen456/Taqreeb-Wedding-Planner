@@ -1,9 +1,12 @@
+from re import T
 from django.shortcuts import redirect, render
 from django.contrib import messages, auth
 from django.contrib.auth.models import User
 from orders.models import Order
+from .models import Vendor
 
 # Create your views here.
+
 
 def login(request):
     if request.method == 'POST':
@@ -31,6 +34,8 @@ def register(request):
         email = request.POST['email']
         password = request.POST['password']
         confirm_password = request.POST['confirm_password']
+        is_vendor = request.POST.get('is_vendor')
+        service_type = request.POST['service_type']
         if password == confirm_password:
             if User.objects.filter(username=username).exists():
                 messages.error(request, 'Username already exists!')
@@ -41,13 +46,16 @@ def register(request):
                     return redirect('register')
                 else:
                     user = User.objects.create_user(first_name=firstname, last_name=lastname, email=email, username=username, password=password)
-                    auth.login(request, user)
-                    messages.success(request, 'You are registerd successfully! ')
-                    return redirect('dashboard')
+                    # auth.login(request, user)
+                    # messages.success(request, 'You are registerd successfully! ')
+                    # return redirect('dashboard')
                     user.save()
                     messages.success(request, 'You are registerd successfully! ')
+                    if is_vendor:
+                        vendor = Vendor.objects.create(user=user, service_type=service_type)
+                        vendor.save()
+                        messages.success(request, 'You are registerd as vendor successfully! ')
                     return redirect('login')
-
         else:
             messages.error(request, 'Password do not match')
             return redirect('register')
@@ -56,8 +64,18 @@ def register(request):
 
 def dashboard(request):
     payments = Order.objects.order_by('-created_date').filter(user_id=request.user.id)
+    vendors = Vendor.objects.filter(user=request.user.id)
+    if vendors:
+        is_vendor = True
+        vendor = vendors[0]
+    else:
+        is_vendor = False
+        vendor = None
+
     data = {
         'payments' : payments,
+        'is_vendor': is_vendor,
+        'vendor' : vendor,
     }
     return render(request, 'accounts/dashboard.html', data)
 

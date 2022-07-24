@@ -198,12 +198,12 @@
                 <div class="slick-slide-item">
                     <div class="car-box-3">
                         <div class="car-thumbnail">
-                            <a href="car-details.html" class="car-img">
+                            <a href="" class="car-img">
                                 <div class="tag-2">Featured</div>
                                 <div class="price-box">
-                                    <span>${{ photographers.price }}.00</span>
+                                    <span>₹{{ photographers.price | intcomma }}</span>
                                 </div>
-                                <img class="d-block w-100" src="{{ photographers.photo.url }}" alt="car">
+                                <img class="d-block w-100" src="{{ photographers.photo.url }}" height="262px" >
                             </a>
                             <div class="carbox-overlap-wrapper">
                                 <div class="overlap-box">
@@ -231,13 +231,8 @@
                             <h1 class="title">
                                 <a href="car-details.html">{{ photographers.title }}</a>
                             </h1>
-                            <div class="location">
-                                <a href="car-details.html">
-                                    <i class="flaticon-pin"></i>
-                                </a>
-                            </div>
                             <ul class="facilities-list clearfix">
-                                <li>{{ photographers.created_date }}</li>
+                                <p>{{ photographers.description|slice:"0:70" }}</p>
                             </ul>
                         </div>
                     </div>

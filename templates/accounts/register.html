@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %} | Register  {% endblock %}
+{% block title %} | Register {% endblock %}
 
 {% block content %}
 
@@ -56,8 +56,24 @@
                             <i class="flaticon-lock"></i>
                         </div>
                         <div class="form-group form-box">
-                            <input type="password" name="confirm_password" class="input-text" placeholder="Confirm Password" required>
+                            <input type="password" name="confirm_password" class="input-text"
+                                placeholder="Confirm Password" required>
                             <i class="flaticon-lock"></i>
+                        </div>
+                        <!-- Default checkbox -->
+                        <div class="form-group">
+                            <div class="form-check my-2">
+                                <input class="form-check-input" name="is_vendor" type="checkbox" onchange="myFunction()" 
+                                    id="isVendor" />
+                                <label class="form-check-label" for="isVendor">I'm a Vendor</label>
+                            </div>
+                        </div>
+                        <div class="form-group my-2">
+                            <select class="form-control search-fields" hidden="hidden" id="serviceDropdown" name="service_type">
+                                <option selected="true" disabled="disabled">Service type</option>
+                                <option value="Photographer">Photographer</option>
+                                <option value="Venue">Venue</option>
+                            </select>
                         </div>
                         <div class="form-group mb-0 clearfix">
                             <button type="submit" class="btn-md btn-theme float-left">Register</button>
@@ -72,11 +88,24 @@
                         </ul> -->
                     </form>
                     <p>Already a member? <a href="{% url 'login' %}" class="thembo"> Login here</a></p>
+
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+    function myFunction() {
+        var x = document.getElementById("isVendor").checked;
+        console.log(x);
+        if (x) {
+            document.getElementById("serviceDropdown").removeAttribute("hidden")
+        } else {
+            document.getElementById("serviceDropdown").setAttribute("hidden", "hidden")
+        }
+    }
+</script>
 <!-- Contact section end -->
 
 {% endblock %}

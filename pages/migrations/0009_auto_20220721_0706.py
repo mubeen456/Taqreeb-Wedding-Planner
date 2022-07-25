@@ -27,7 +27,7 @@ class Migration(migrations.Migration):
                 ('facebook_link', models.URLField(max_length=255)),
                 ('twitter_link', models.URLField(max_length=255)),
                 ('linkedin_link', models.URLField(max_length=255)),
-                ('price_per_plate', models.IntegerField()),
+                ('featured_package_price', models.IntegerField()),
                 ('is_featured', models.BooleanField(default=False)),
                 ('created_date', models.DateTimeField(blank=True, default=datetime.datetime.now)),
             ],

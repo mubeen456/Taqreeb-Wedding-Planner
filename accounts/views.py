@@ -4,8 +4,10 @@ from django.contrib import messages, auth
 from django.contrib.auth.models import User
 from orders.models import Order
 from .models import Vendor
+from services.models import Service
 
 # Create your views here.
+
 
 
 def login(request):
@@ -62,9 +64,11 @@ def register(request):
     else:
         return render(request, 'accounts/register.html')
 
+
 def dashboard(request):
     payments = Order.objects.order_by('-created_date').filter(user_id=request.user.id)
     vendors = Vendor.objects.filter(user=request.user.id)
+    states = Service.objects.values_list('state', flat=True).distinct()
     if vendors:
         is_vendor = True
         vendor = vendors[0]
@@ -76,6 +80,7 @@ def dashboard(request):
         'payments' : payments,
         'is_vendor': is_vendor,
         'vendor' : vendor,
+        'states' : states,
     }
     return render(request, 'accounts/dashboard.html', data)
 

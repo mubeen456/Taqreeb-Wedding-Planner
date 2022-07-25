@@ -19,7 +19,7 @@ class Migration(migrations.Migration):
                 ('state', models.CharField(choices=[('MP', 'Madhya Pradesh'), ('UP', 'Utter Pradesh'), ('KA', 'Karnataka'), ('KL', 'Kerala'), ('MH', 'Maharashtra')], max_length=100)),
                 ('venue_description', models.CharField(max_length=500)),
                 ('city', models.CharField(max_length=50)),
-                ('price_per_plate', models.IntegerField()),
+                ('featured_package_price', models.IntegerField()),
                 ('guests', models.IntegerField()),
                 ('amenities', models.CharField(choices=[('Parking Area', 'Parking Area'), ('Air Conditioning', 'Air Conditioning'), ('CCTV', 'CCTV')], max_length=100)),
                 ('venue_photo', models.ImageField(upload_to='photos/%y/%m/%d/')),

@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'django_bootstrap_icons',
     'pages.apps.PagesConfig',
     'accounts.apps.AccountsConfig',
+    'services.apps.ServicesConfig',
     'orders.apps.OrdersConfig',
     'django.contrib.admin',
     'django.contrib.auth',

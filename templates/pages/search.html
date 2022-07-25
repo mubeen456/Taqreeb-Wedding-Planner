@@ -14,7 +14,7 @@
         <div class="breadcrumb-areas">
             <h1>Search Results</h1>
             <ul class="breadcrumbs">
-                <li><a href="index.html">Home</a></li>
+                <li><a href="{% url 'home' %}">Home</a></li>
                 <li class="active">Search</li>
             </ul>
         </div>
@@ -52,9 +52,9 @@
                         <div class="col-lg-3 col-md-6 col-sm-6 col-6">
                             <div class="form-group">
                                 <select class="selectpicker search-fields" name="guests">
-                                    <option disabled="disabled" selected="selected">Number of Guest</option>
-                                    {% for guests in guests_search %}
-                                    <option value="{{guests}}">{{guests}}</option>
+                                    <option disabled="disabled" selected="selected">Search Service</option>
+                                    {% for service_type in service_search %}
+                                    <option value="{{service_type}}">{{service_type}}</option>
                                     {% endfor %}
                                 </select>
                             </div>
@@ -64,8 +64,8 @@
                         <div class="col-lg-3 col-md-6 col-sm-6 col-6">
                             <div class="form-group">
                                 <div class="range-slider">
-                                    <div data-min="0" data-max="15000" data-unit="INR" data-min-name="min_price_per_plate"
-                                        data-max-name="max_price_per_plate" class="range-slider-ui ui-slider"
+                                    <div data-min="0" data-max="15000" data-unit="INR" data-min-name="min_featured_package_price"
+                                        data-max-name="max_featured_package_price" class="range-slider-ui ui-slider"
                                         aria-disabled="false"></div>
                                     <div class="clearfix"></div>
                                 </div>
@@ -96,45 +96,45 @@
     <div class="container">
         <!-- Main title -->
         <div class="main-title">
-            <h1>Here's your <span>Venues</span></h1>
+            <h1>Here's your <span>Service</span></h1>
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
         </div>
         <div class="row">
-            {% for venues in venues %}
+            {% for services in services %}
             <div class="slick-slide-item">
                 <div class="car-box-3">
                     <div class="car-thumbnail">
                         <a href="car-details.html" class="car-img">
                             <!-- <div class="tag-2">Featured</div> -->
                             <div class="price-box">
-                                <span>₹{{ venues.price_per_plate | intcomma }} </span>
+                                <span>₹{{ services.featured_package_price | intcomma }} </span>
                             </div>
-                            <img class="d-block w-100" src="{{ venues.venue_photo.url }}" alt="car" height="262px"
+                            <img class="d-block w-100" src="{{ services.service_photo.url }}" alt="service" height="262px"
                                 style="min-width: 350px; max-width: 350px;">
                         </a>
                         <div class="carbox-overlap-wrapper">
                             <div class="overlap-box">
                                 <div class="overlap-btns-area">
                                     <div class="car-magnify-gallery">
-                                        {% if venues.venue_photo_1 %}
-                                        <a href="{{ venues.venue_photo_1.url }}" class="overlap-btn">
+                                        {% if services.service_photo_1 %}
+                                        <a href="{{ services.service_photo_1.url }}" class="overlap-btn">
                                             <i class="fa fa-expand"></i>
-                                            <img class="hidden" src="{{ venues.venue_photo_1.url }}">
+                                            <img class="hidden" src="{{ services.service_photo_1.url }}">
                                         </a>
                                         {% endif %}
-                                        {% if venues.venue_photo_2 %}
-                                        <a href="{{ venues.venue_photo_2.url }}" class="hidden">
-                                            <img class="hidden" src="{{ venues.venue_photo_2.url }}">
+                                        {% if services.venue_photo_2 %}
+                                        <a href="{{ services.service_photo_2.url }}" class="hidden">
+                                            <img class="hidden" src="{{ services.service_photo_2.url }}">
                                         </a>
                                         {% endif %}
-                                        {% if venues.venue_photo_3 %}
-                                        <a href="{{ venues.venue_photo_3.url }}" class="hidden">
-                                            <img class="hidden" src="{{ venues.venue_photo_3.url }}">
+                                        {% if services.venue_photo_3 %}
+                                        <a href="{{ services.service_photo_3.url }}" class="hidden">
+                                            <img class="hidden" src="{{ venues.service_photo_3.url }}">
                                         </a>
                                         {% endif %}
-                                        {% if venues.venue_photo_4 %}
-                                        <a href="{{ venues.venue_photo_4.url }}" class="hidden">
-                                            <img class="hidden" src="{{ venues.venue_photo_4.url }}">
+                                        {% if services.venue_photo_4 %}
+                                        <a href="{{ services.service_photo_4.url }}" class="hidden">
+                                            <img class="hidden" src="{{ services.service_photo_4.url }}">
                                         </a>
                                         {% endif %}
                                     </div>
@@ -144,15 +144,15 @@
                     </div>
                     <div class="detail">
                         <h1 class="title">
-                            <a href="{% url 'venue_detail' venues.id %}">{{ venues.venue_title }}</a>
+                            <a href="{% url 'service_detail' services.id %}">{{ services.title }}</a>
                         </h1>
                         <div class="location">
                             <a href="car-details.html">
-                                <i class="flaticon-pin"></i> {{ venues.city }}, {{ venues.state }}
+                                <i class="flaticon-pin"></i> {{ services.city }}, {{ services.state }}
                             </a>
                         </div>
                         <ul class="facilities-list clearfix">
-                            <li>Guest - {{ venues.guests }}</li>
+                            <!-- <li>Guest - {{ services.guests }}</li> -->
                         </ul>
                     </div>
                 </div>

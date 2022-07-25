@@ -15,25 +15,26 @@ def payment(request):
         #     last_name = request.POST['last_name']
         # except MultiValueDictKeyError:
         #     last_name = False
-        venue_id = request.POST['venue_id']
-        venue_title = request.POST['venue_title']
+        service_id = request.POST['service_id']
+        title = request.POST['title']
         user_id = request.POST['user_id']
+        vendor_id = request.POST['vendor_id']
         first_name = request.POST['first_name']
         last_name = request.POST['last_name']
         city = request.POST['city']
-        guests = request.POST['guests']
+        # guests = request.POST['guests']
         state = request.POST['state']
         email = request.POST['email']
         phone = request.POST['phone']
-        event_date = request.POST['event_date']
+        # event_date = request.POST['event_date']
         amount = request.POST['amount']
-        total_amount = int(guests)*int(amount)
+        # total_amount = int(guests)*int(amount)
         
 
-        order = Order(venue_id=venue_id, venue_title=venue_title, user_id=user_id, first_name=first_name,
-        last_name=last_name, city=city, guests=guests, state=state, email=email, phone=phone, event_date=event_date, 
-        amount=amount, total_amount=total_amount)
+        order = Order(service_id=service_id, title=title, user_id=user_id, vendor_id=vendor_id, first_name=first_name,
+        last_name=last_name, city=city, state=state, email=email, phone=phone, 
+        amount=amount)
 
         order.save()
         messages.success(request, 'Thankyou for booking. we will get back to you soon !')
-        return redirect('/'+venue_id)
+        return redirect('/services/'+service_id)

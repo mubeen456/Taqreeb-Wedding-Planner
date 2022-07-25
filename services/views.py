@@ -29,7 +29,8 @@ def service_detail(request, id):
     }
     return render(request, 'pages/service_detail.html', data)
 
-def service(request):
+
+def add_service(request):
     if request.method == 'POST':
         title = request.POST['title']
         service_type = request.POST['service_type']
@@ -37,11 +38,11 @@ def service(request):
         city = request.POST['city']
         state = request.POST['state']
         featured_package_price = request.POST['featured_package_price']
-        service_photo = request.POST['service_photo']
-        service_photo_1 = request.POST['service_photo_1']
-        service_photo_2 = request.POST['service_photo_2']
-        service_photo_3 = request.POST['service_photo_3']
-        service_photo_4 = request.POST['service_photo_4']
+        service_photo = request.FILES['service_photo']
+        service_photo_1 = request.FILES['service_photo_1']
+        service_photo_2 = request.FILES['service_photo_2']
+        service_photo_3 = request.FILES['service_photo_3']
+        service_photo_4 = request.FILES['service_photo_4']
         description = request.POST['description']
         other_details = request.POST['other_details']
 

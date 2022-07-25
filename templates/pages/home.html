@@ -14,7 +14,7 @@
     <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
         <div class="carousel-inner banner-slider-inner text-center">
             <div class="carousel-item banner-max-height active item-bg">
-                <img class="d-block" src="{% static 'img/images/img_bg_1.jpg' %}" alt="banner">
+                <img class="d-block" src="{% static 'img/images/img_bg_1.jpg' %}" alt="">
                 <div class="carousel-content container banner-info-2 bi-2 text-left">
                     <!-- {% include 'includes/messages.html' %} -->
                     <h3>Your Wedding, Your Way</h3>
@@ -24,7 +24,7 @@
                 </div>
             </div>
             <div class="carousel-item banner-max-height item-bg">
-                <img class="d-block " src="{% static 'img/images/img_bg_3.jpg' %}" alt="banner">
+                <img class="d-block " src="{% static 'img/images/img_bg_3.jpg' %}" alt="">
                 <div class="carousel-content container banner-info-2 bi-2 text-left">
                     <h3>Your Wedding, Your Way</h3>
                     <h5>Find the best wedding vendors <br>
@@ -33,7 +33,7 @@
                 </div>
             </div>
             <div class="carousel-item banner-max-height item-bg">
-                <img class="d-block" src="{% static 'img/images/img_bg_2.jpg' %}" alt="banner">
+                <img class="d-block" src="{% static 'img/images/img_bg_2.jpg' %}" alt="">
                 <div class="carousel-content container banner-info-2 bi-2 text-left">
                     <h3>Your Wedding, Your Way</h3>
                     <h5>Find the best wedding vendors <br>
@@ -67,9 +67,19 @@
                 <div class="form-group">
                     <select class="form-control search-fields" name="service_type">
                         <option selected="true" disabled="disabled">Select Service </option>
-                        {% for service_type in service_search %}
+                        <!-- {% for service_type in service_search %}
                         <option value="{{service_type}}">{{service_type}}</option>
-                        {% endfor %}
+                        {% endfor %} -->
+                        <option value="Photographer" >Photographer</option>
+                        <option value="Vanue">Venue</option>
+                        <option value="Caterer" >Caterer</option>
+                        <option value="Decorator" >Decorator</option>
+                        <option value="Makeup" >Makeup</option>
+                        <option value="Mehndi" >Mehndi</option>
+                        <option value="Transport" >Transport</option>
+                        <option value="DJ" >DJ</option>
+                     
+
 
                     </select>
                 </div>
@@ -120,12 +130,12 @@
                 <div class="slick-slide-item">
                     <div class="car-box-3">
                         <div class="car-thumbnail">
-                            <a href="car-details.html" class="car-img">
+                            <a href="#" class="car-img">
                                 <div class="tag-2">Featured</div>
                                 <div class="price-box">
                                     <span>₹{{ services.featured_package_price | intcomma }} </span>
                                 </div>
-                                <img class="d-block w-100" src="{{ services.service_photo.url }}" alt="car"
+                                <img class="d-block w-100" src="{{ services.service_photo.url }}" alt=""
                                     height="262px">
                             </a>
                             <div class="carbox-overlap-wrapper">
@@ -187,75 +197,7 @@
     </div>
 </div>
 <!-- Featured car end -->
-<!-- Featured car start -->
-<div class="featured-car content-area-5">
-    <div class="container">
-        <!-- Main title -->
-        <div class="main-title">
-            <h1>Featured <span>Photographers</span></h1>
-            <p>Find best passionate photographer here. </p>
-        </div>
-        <!-- Slick slider area start -->
-        <div class="slick-slider-area clearfix">
-            <div class="row slick-carousel"
-                data-slick='{"slidesToShow": 3, "responsive":[{"breakpoint": 1024,"settings":{"slidesToShow": 2}}, {"breakpoint": 768,"settings":{"slidesToShow": 1}}]}'>
-                {% for photographers in featured_photographers %}
-                <div class="slick-slide-item">
-                    <div class="car-box-3">
-                        <div class="car-thumbnail">
-                            <a href="" class="car-img">
-                                <div class="tag-2">Featured</div>
-                                <div class="price-box">
-                                    <span>₹{{ photographers.price | intcomma }}</span>
-                                </div>
-                                <img class="d-block w-100" src="{{ photographers.photo.url }}" height="262px">
-                            </a>
-                            <div class="carbox-overlap-wrapper">
-                                <div class="overlap-box">
-                                    <div class="overlap-btns-area">
-                                        <div class="car-magnify-gallery">
-                                            <a href="{{ photographers.photo_1 }}" class="overlap-btn">
-                                                <i class="fa fa-expand"></i>
-                                                <img class="hidden" src="img/car/car-1.jpg">
-                                            </a>
-                                            <a href="{{ photographers.photo_2 }}" class="hidden">
-                                                <img class="hidden" src="img/car/car-2.jpg">
-                                            </a>
-                                            <a href="{{ photographers.photo_3 }}" class="hidden">
-                                                <img class="hidden" src="img/car/car-3.jpg">
-                                            </a>
-                                            <a href="{{ photographer.photo_4 }}" class="hidden">
-                                                <img class="hidden" src="img/car/car-4.jpg">
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="detail">
-                            <h1 class="title">
-                                <a href="car-details.html">{{ photographers.title }}</a>
-                            </h1>
-                            <ul class="facilities-list clearfix">
-                                <p>{{ photographers.description|slice:"0:70" }}</p>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-            <div class="slick-btn">
-                <div class="slick-prev slick-arrow-buton sab-4">
-                    <i class="fa fa-angle-left"></i>
-                </div>
-                <div class="slick-next slick-arrow-buton sab-3">
-                    <i class="fa fa-angle-right"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Featured car end -->
+
 
 <!-- Rent car start -->
 <div class="featured-car content-area">
@@ -271,18 +213,18 @@
                 <div class="car-box">
                     <div class="car-thumbnail">
                         <a href="#" class="car-img">
-                            <div class="tag">Best</div>
+                            <div class="tag">{{ services.service_type }}</div>
                             <img class="d-block w-100" src="{{ services.service_photo.url }}"  height="262px alt="car">
                             <div class="facilities-list clearfix">
                                 <ul>
                                     <li>
-                                        <span><i class="flaticon-way"></i></span>4,000 km
+                                        <span><i class="flaticon-way"></i></span>
                                     </li>
                                     <li>
-                                        <span><i class="flaticon-calendar-1"></i></span>2020
+                                        <span><i class="flaticon-calendar-1"></i></span>{{ services.created_date.date }}
                                     </li>
                                     <li>
-                                        <span><i class="flaticon-manual-transmission"></i></span>Manual
+                                        <span><i class="flaticon-manual-transmission"></i></span>
                                     </li>
                                 </ul>
                             </div>
@@ -402,82 +344,5 @@
 </div>
 <!-- Intro section end -->
 
-
-<!-- Car Overview Modal -->
-<div class="car-model-2">
-    <div class="modal fade" id="carOverviewModal" tabindex="-1" role="dialog" aria-labelledby="carOverviewModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="modal-title" id="carOverviewModalLabel">
-                        <h4>Explore Your Dream Car</h4>
-                        <h5><i class="flaticon-pin"></i> 123 Kathal St. Tampa City,</h5>
-                    </div>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="row modal-raw">
-                        <div class="col-lg-6 modal-left">
-                            <div class="item active">
-                                <img src="img/car-13.jpg" alt="best-car" class="img-fluid modalLabel-1">
-                                <img src="img/car-14.jpg" alt="best-car" class="img-fluid modalLabel-2">
-                                <div class="sobuz">
-                                    <div class="price-box" style="padding-bottom: 5px;">
-                                        <span class="del-2">$1050.00</span>
-                                    </div>
-                                    <div class="">
-                                        <a href="car-details.html"
-                                            class="btn btn-md btn-round btn-theme">Convertible</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 modal-right">
-                            <div class="modal-right-content">
-                                <section>
-                                    <h3>Features</h3>
-                                    <div class="features">
-                                        <ul class="bullets">
-                                            <li>Cruise Control</li>
-                                            <li>Airbags</li>
-                                            <li>Air Conditioning</li>
-                                            <li>Alarm System</li>
-                                            <li>Audio Interface</li>
-                                            <li>CDR Audio</li>
-                                            <li>Seat Heating</li>
-                                            <li>ParkAssist</li>
-                                        </ul>
-                                    </div>
-                                </section>
-                                <section>
-                                    <h3>Overview</h3>
-                                    <ul class="bullets">
-                                        <li>Model</li>
-                                        <li>Year</li>
-                                        <li>Condition</li>
-                                        <li>Price</li>
-                                        <li>Audi</li>
-                                        <li>2020</li>
-                                        <li>Brand New</li>
-                                        <li>$178,000</li>
-                                    </ul>
-                                </section>
-                                <div class="description">
-                                    <h3>Description</h3>
-                                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
-                                        Ipsum has been the industry's standard.</p>
-                                    <a href="car-details.html" class="btn btn-md btn-round btn-theme">Show Detail</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 
 {% endblock %}

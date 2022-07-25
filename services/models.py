@@ -14,6 +14,7 @@ class Service (models.Model):
         ('Mehndi', 'Mehndi'),
         ('Pandit', 'Pandit'),
         ('Transport', 'Transport'),
+        ('DJ', 'DJ'),
         ('Wedding planner', 'Wedding planner'),
     )
 
@@ -35,11 +36,11 @@ class Service (models.Model):
     city = models.CharField(max_length=50)
     state = models.CharField(choices=state_choice, max_length=100)
     featured_package_price = models.IntegerField()
-    service_photo = models.ImageField(upload_to='photos/%y/%m/%d/')
-    service_photo_1 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
-    service_photo_2 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
-    service_photo_3 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
-    service_photo_4 = models.ImageField(upload_to='photos/%y/%m/%d/', blank=True)
+    service_photo = models.FileField(upload_to='photos/%y/%m/%d/')
+    service_photo_1 = models.FileField(upload_to='photos/%y/%m/%d/', blank=True)
+    service_photo_2 = models.FileField(upload_to='photos/%y/%m/%d/', blank=True)
+    service_photo_3 = models.FileField(upload_to='photos/%y/%m/%d/', blank=True)
+    service_photo_4 = models.FileField(upload_to='photos/%y/%m/%d/', blank=True)
     description = models.TextField(max_length=1000, blank=True)
     other_details = models.TextField(max_length=500, blank=True)
     is_featured = models.BooleanField(default=False)

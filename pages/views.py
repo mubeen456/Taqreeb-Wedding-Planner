@@ -3,7 +3,7 @@ import imp
 from django.contrib import messages, auth
 from django.contrib.auth.models import User
 from django.shortcuts import redirect, render, get_object_or_404
-from .models import Contact, Team, Review, Image
+from .models import AboutImage, Contact, Team, Review, Image
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from services.models import Service
 from accounts.models import Vendor
@@ -12,15 +12,13 @@ from accounts.models import Vendor
 def home(request):
     teams = Team.objects.all()
     featured_services = Service.objects.order_by('-created_date').filter(is_featured=True)
-    all_services = Service.objects.order_by('-created_date')
-    # featured_photographers = Photographer.objects.order_by('-created_date').filter(is_featured=True)
+    all_services = Service.objects.order_by('-created_date').filter(is_featured=True)
     city_search = Service.objects.values_list('city', flat=True).distinct()
     state_search = Service.objects.values_list('state', flat=True).distinct()
     service_search = Vendor.objects.values_list('service_type', flat=True).distinct()
     data = {
         'teams' : teams,
         'featured_services' : featured_services,
-        # 'featured_photographers' : featured_photographers,
         'city_search' : city_search,
         'state_search' : state_search,
         'service_search' : service_search,
@@ -30,17 +28,12 @@ def home(request):
 
 def about(request):
     teams = Team.objects.all()
+    images = AboutImage.objects.all()
     data = {
         'teams' : teams,
+        'images' : images,
     }
     return render(request, 'pages/about.html', data)
-
-# def services(request):
-#     services = Service.objects.all()
-#     data = {
-#         'services' : services,
-#     }
-#     return render(request, 'pages/services.html', data)
 
 def testimonials(request):
     reviews = Review.objects.all().filter(is_featured=True)
@@ -70,34 +63,12 @@ def contact(request):
         return redirect('contact')
     return render(request, 'pages/contact.html')
 
-# def venues(request):
-#     venues = Venue.objects.order_by('-created_date').filter(is_featured=True)
-#     paginator = Paginator(venues, 4)
-#     page = request.GET.get('page')
-#     paged_vanues = paginator.get_page(page)
-#     city_search = Venue.objects.values_list('city', flat=True).distinct()
-#     state_search = Venue.objects.values_list('state', flat=True).distinct()
-#     guests_search = Venue.objects.values_list('guests', flat=True).distinct()
-#     data = {
-#         'venues' : paged_vanues,
-#         'city_search' : city_search,
-#         'state_search' : state_search,
-#         'guests_search' : guests_search,
-#     }
-#     return render(request, 'pages/venues.html', data)
-
-# def venue_detail(request, id):
-#     single_venue = get_object_or_404(Venue, pk=id)
-#     data = {
-#         'single_venue' : single_venue,
-#     }
-#     return render(request, 'pages/venue_detail.html', data)
 
 def search(request):
-    services = Service.objects.order_by('-created_date')
+    services = Service.objects.order_by('-created_date').filter(is_featured=True)
     city_search = Service.objects.values_list('city', flat=True).distinct()
     state_search = Service.objects.values_list('state', flat=True).distinct()
-    service_search = Vendor.objects.values_list('service_type', flat=True).distinct()
+    service_search = Service.objects.values_list('service_type', flat=True).distinct()
     if 'keyword' in request.GET:
         keyword = request.GET['keyword']
         if keyword:

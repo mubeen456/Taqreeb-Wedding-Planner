@@ -29,6 +29,8 @@ def login(request):
     return render(request, 'accounts/login.html')
 
 def register(request):
+    
+
     if request.method == 'POST':
         firstname = request.POST['firstname']
         lastname = request.POST['lastname']
@@ -63,6 +65,7 @@ def register(request):
             return redirect('register')
     else:
         return render(request, 'accounts/register.html')
+    
 
 
 def dashboard(request):

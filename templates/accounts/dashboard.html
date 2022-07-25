@@ -23,16 +23,133 @@
 </div>
 <!-- Sub Banner end -->
 
-<!--   Dashboard Start   -->
+
+{% if is_vendor %}
+<!-- Contact 2 start -->
+<div class="contact-2 content-area-5">
+    <div class="container">
+        {% include 'includes/messages.html' %}
+        <div class="main-title" style="text-align:left !important;">
+            <h1>Welcome <span>{{user.first_name}}</span></h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. </p>
+        </div>
+        <div class="container mt-50 mb-50">
+            {% if payments %}
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Service Name</th>
+                        <th scope="col">Location</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payments in payments %}
+                    <tr>
+                        <th scope="row">{{ payment.id }}</th>
+                        <td>{{ payments.title }}</td>
+                        <td>{{ payments.city}}</td>
+                        <td>₹{{ payments.amount | intcomma }}</td>
+                        <td><a href="{% url 'delete_order' payment.id %}" class="btn btn-outline-dark">Cancel</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <h4> You have no booking history !</h4>
+            {% endif %}
+        </div>
+        <!-- Main title -->
+        <div class="main-title text-center">
+            <h1>Add <span>Service</span></h1>
+        </div>
+        <form method="POST" action="{% url 'add_service' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-lg-7">
+                    <div class="row">
+
+                        <input type="hidden" name="vendor_id" class="form-control" value="{{user.id}}" required>
+
+                        <div class="col-md-6 text-left">
+                            <div class="form-group name">
+                                <input type="text" name="title" class="form-control" placeholder="Title" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group email">
+                                <input type="text" name="service_type" class="form-control"
+                                    value="{{vendor.service_type}}" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-left">
+                            <div class="form-group city">
+                                <input type="text" name="city" class="form-control" placeholder="City" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-left">
+                            <div class="form-group state">
+                                <select class="form-control" name="state">
+                                    <option selected="true" disabled="disabled">Select Service </option>
+                                    {% for state in states %}
+                                    <option value="{{state}}">{{state}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
 
 
+                        <div class="col-md-6 text-left">
+                            <div class="form-group name">
+                                <input type="file" name="service_photo" class="form-control" required>
+                                <input type="file" name="service_photo_1" class="form-control" required>
+                                <input type="file" name="service_photo_2" class="form-control" required>
+                                <input type="file" name="service_photo_3" class="form-control" required>
+                                <input type="file" name="service_photo_4" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-left">
+                            <div class="form-group name">
+                                <input type="text" name="featured_package_price" class="form-control"
+                                    placeholder="Price" required>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group message">
+                                <textarea class="form-control" name="description"
+                                    placeholder="Write description"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group message">
+                                <textarea class="form-control" name="other_details"
+                                    placeholder="Write other details"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="send-btn text-center">
+                                <button type="submit" class="btn btn-md button-theme">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="contact-info-2">
+                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Obcaecati quisquam earum voluptas
+                            enim in, corrupti, laboriosam, deserunt inventore voluptatibus minus quaerat doloribus nemo
+                            voluptates pariatur perferendis velit placeat fuga totam.</p>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- Contact 2 end -->
+{% else %}
 
 <div class="container mt-50 mb-50">
-    {% include 'includes/messages.html' %}
-    <div class="main-title" style="text-align:left !important;">
-        <h1>Welcome <span>{{user.first_name}}</span></h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. </p>
-    </div>
     {% if payments %}
     <table class="table table-hover">
         <thead>
@@ -47,11 +164,11 @@
         <tbody>
             {% for payments in payments %}
             <tr>
-                <th scope="row">1</th>
+                <th scope="row">{{ payments.id }}</th>
                 <td>{{ payments.title }}</td>
                 <td>{{ payments.city}}</td>
                 <td>₹{{ payments.amount | intcomma }}</td>
-                <td><a href="" class="btn btn-outline-dark">Cancel</a></td>
+                <td><a href="{% url 'delete_order' payments.id %}" class="btn btn-outline-dark">Cancel</a></td>
             </tr>
             {% endfor %}
         </tbody>
@@ -62,126 +179,6 @@
     {% endif %}
 </div>
 
-
-{% if is_vendor %}
-<!-- Contact 2 start -->
-<div class="contact-2 content-area-5">
-    <div class="container">
-        <!-- Main title -->
-        <div class="main-title text-center">
-            <h1>Add <span>Service</span></h1>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod</p>
-        </div>
-        <form method="POST" action="{% url 'dashboard' %}" enctype="multipart/form-data">
-            {% include 'includes/messages.html' %}
-            {% csrf_token %}
-            <div class="row">
-                <div class="col-lg-7">
-                    <div class="row">
-                        
-                        <div class="col-md-6 text-left">
-                            <div class="form-group name">
-                                <input type="text" name="title" class="form-control" placeholder="Title" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group email">
-                                <input type="text" name="service_type" class="form-control" placeholder="{{vendor.service_type}}" readonly>
-                            </div>
-                        </div>
-                        <div class="col-md-6 text-left">
-                            <div class="form-group city">
-                                <input type="text" name="city" class="form-control" placeholder="City" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6 text-left">
-                            <div class="form-group">
-                                <select class="form-control" name="state">
-                                    <option selected="true" disabled="disabled">Select Service </option>
-                                    {% for state in states %}
-                                    <option value="{{state}}">{{state}}</option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                        </div>
-                        
-                        
-                        <div class="col-md-6 text-left">
-                            <div class="form-group name">
-                                <input type="file" name="service_photo" class="form-control" required>
-                                <input type="file" name="service_photo" class="form-control" >
-                                <input type="file" name="service_photo" class="form-control" >
-                                <input type="file" name="service_photo" class="form-control" >
-                                <input type="file" name="service_photo" class="form-control" >
-                            </div>
-                        </div>
-                        <div class="col-md-6 text-left">
-                            <div class="form-group name">
-                                <input type="text" name="featured_package_price" class="form-control" placeholder="Price" required>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="form-group message">
-                                <textarea class="form-control" name="description" placeholder="Write description"></textarea>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="form-group message">
-                                <textarea class="form-control" name="other_details" placeholder="Write other details"></textarea>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="send-btn text-center">
-                                <button type="submit" class="btn btn-md button-theme">Submit</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-5">
-                    <div class="contact-info-2">
-                        <div class="ci-box">
-                            <div class="icon">
-                                <i class="flaticon-phone"></i>
-                            </div>
-                            <div class="detail">
-                                <h5>Phone:</h5>
-                                <p><a href="#">09753531615</a></p>
-                            </div>
-                        </div>
-                        <div class="ci-box">
-                            <div class="icon">
-                                <i class="flaticon-mail"></i>
-                            </div>
-                            <div class="detail">
-                                <h5>Email:</h5>
-                                <p><a href="#">info@wzone.xcom</a></p>
-                            </div>
-                        </div>
-                        <div class="ci-box">
-                            <div class="icon">
-                                <i class="flaticon-earth"></i>
-                            </div>
-                            <div class="detail">
-                                <h5>Web:</h5>
-                                <p><a href="#">info@wzone.xcom</a></p>
-                            </div>
-                        </div>
-                        <div class="ci-box mb-0">
-                            <div class="icon">
-                                <i class="flaticon-fax"></i>
-                            </div>
-                            <div class="detail">
-                                <h5>Fax:</h5>
-                                <p><a href="#">+91 9753531615</a></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </form>
-    </div>
-</div>
-<!-- Contact 2 end -->
 {% endif %}
 
 

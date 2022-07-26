@@ -23,9 +23,25 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'services' %}">
-                            Services
-                        </a>
+                        <div class="dropdown">
+                            <a class="nav-link dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" href="{% url 'services' %}">
+                                Services
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                <a class="dropdown-item" href="{% url 'services' %}">Photographer</a>
+                                <a class="dropdown-item" href="#">Venue</a>
+                                <a class="dropdown-item" href="#">Caterer</a>
+                                <a class="dropdown-item" href="#">Decorator</a>
+                                <a class="dropdown-item" href="#">Makeup</a>
+                                <a class="dropdown-item" href="#">Mehndi</a>
+                                <a class="dropdown-item" href="#">Pandit</a>
+                                <a class="dropdown-item" href="#">Transport</a>
+                                <a class="dropdown-item" href="#">DJ</a>
+                                <a class="dropdown-item" href="#">Wedding planner</a>
+                              </div>
+
+
+                        </div>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'about' %}">
@@ -42,16 +58,6 @@
                             Photos
                         </a>
                     </li>
-                    {% if is_vendor %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="">
-                            Add Service
-                        </a>
-                    </li>
-                    {% endif %}
-
-                    
-                    
                     <li class="nav-item dropdown">
                         <a class="nav-link" href="{% url 'contact' %}">Contact</a>
                     </li>

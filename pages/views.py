@@ -42,6 +42,20 @@ def testimonials(request):
     }
     return render(request, 'pages/testimonials.html', data)
 
+def add_testimonial(request):
+    if request.method == 'POST':
+        bride_name = request.POST['bride_name']
+        groom_name = request.POST['groom_name']
+        city = request.POST['city']
+        photo = request.FILES['photo']
+        description = request.POST['description']
+
+        add_review = Review(bride_name=bride_name, groom_name=groom_name, city=city, photo=photo, description=description)
+        add_review.save()
+        messages.success(request, 'Added successfully !')
+        return redirect('testimonials')
+    return render(request, 'pages/testimonials.html')
+
 def photos(request):
     images = Image.objects.all().filter(is_featured=True)
     data = {

@@ -10,8 +10,6 @@ from datetime import datetime
 
 class AboutImage (models.Model):
     photo_1 = models.ImageField(upload_to='photos/%y/%m/%d/')
-    photo_2 = models.ImageField(upload_to='photos/%y/%m/%d/')
-    photo_3 = models.ImageField(upload_to='photos/%y/%m/%d/')
 
 class Team (models.Model):
     first_name = models.CharField(max_length=255)

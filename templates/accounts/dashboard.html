@@ -22,13 +22,13 @@
     </div>
 </div>
 <!-- Sub Banner end -->
-
+</br>
+{% include 'includes/messages.html' %}
 
 {% if is_vendor %}
 <!-- Contact 2 start -->
 <div class="contact-2 content-area-5">
     <div class="container">
-        {% include 'includes/messages.html' %}
         <div class="main-title" style="text-align:left !important;">
             <h1>Welcome <span>{{user.first_name}}</span></h1>
             <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. </p>
@@ -90,9 +90,9 @@
                             </div>
                         </div>
                         <div class="col-md-6 text-left">
-                            <div class="form-group state">
-                                <select class="form-control" name="state">
-                                    <option selected="true" disabled="disabled">Select Service </option>
+                            <div class="form-group">
+                                <select class="form-control search-fields" name="state">
+                                    <option selected="true" disabled="disabled">Select State </option>
                                     {% for state in states %}
                                     <option value="{{state}}">{{state}}</option>
                                     {% endfor %}

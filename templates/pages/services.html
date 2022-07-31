@@ -14,7 +14,7 @@
 <div class="sub-banner overview-bgi">
     <div class="container breadcrumb-area">
         <div class="breadcrumb-areas">
-            <h1>Our Best Venues</h1>
+            <h1>A Wide Range of Services</h1>
             <ul class="breadcrumbs">
                 <li><a href="{% url 'home' %}">Home</a></li>
                 <li class="active">Services</li>
@@ -151,10 +151,10 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <select class="form-control search-fields" name="guests">
+                                <select class="form-control search-fields" name="service_type">
                                     <option selected="true" disabled="disabled">Services</option>
                                     {% for service_type in service_search %}
-                                    <option value="{{guests}}">{{service_type}}</option>
+                                    <option value="{{service_type}}">{{service_type}}</option>
                                     {% endfor %}
                                     
                                 </select>

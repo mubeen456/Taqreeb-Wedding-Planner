@@ -30,7 +30,7 @@ class Team (models.Model):
 class Contact (models.Model):
     name = models.CharField(max_length=255)
     email = models.CharField(max_length=255)
-    phone = models.IntegerField()
+    phone = models.CharField(max_length=10)
     subject = models.CharField(max_length=255)
     message = models.TextField(max_length=500, blank=True)
     created_date = models.DateTimeField(default=datetime.now, blank=True)

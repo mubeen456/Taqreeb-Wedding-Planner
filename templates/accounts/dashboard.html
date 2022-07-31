@@ -40,18 +40,22 @@
                     <tr>
                         <th scope="col">#</th>
                         <th scope="col">Service Name</th>
+                        <th scope="col">Customer</th>
                         <th scope="col">Location</th>
                         <th scope="col">Amount</th>
+                        <th scope="col">Event Date</th>
                         <th scope="col">Action</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {% for payments in payments %}
+                    {% for payment in payments %}
                     <tr>
                         <th scope="row">{{ payment.id }}</th>
-                        <td>{{ payments.title }}</td>
-                        <td>{{ payments.city}}</td>
-                        <td>₹{{ payments.amount | intcomma }}</td>
+                        <td>{{ payment.title }}</td>
+                        <td>{{ payment.user.username }}</td>
+                        <td>{{ payment.city}}</td>
+                        <td>₹{{ payment.amount | intcomma }}0</td>
+                        <td>{{ payment.event_date}}</td>
                         <td><a href="{% url 'delete_order' payment.id %}" class="btn btn-outline-dark">Cancel</a></td>
                     </tr>
                     {% endfor %}
@@ -156,19 +160,25 @@
             <tr>
                 <th scope="col">#</th>
                 <th scope="col">Service Name</th>
+                <th scope="col">Vendor</th>
                 <th scope="col">Location</th>
                 <th scope="col">Amount</th>
+                <th scope="col">Booking Date</th>
+                <th scope="col">Event Date</th>
                 <th scope="col">Action</th>
             </tr>
         </thead>
         <tbody>
-            {% for payments in payments %}
+            {% for payment in payments %}
             <tr>
-                <th scope="row">{{ payments.id }}</th>
-                <td>{{ payments.title }}</td>
-                <td>{{ payments.city}}</td>
-                <td>₹{{ payments.amount | intcomma }}</td>
-                <td><a href="{% url 'delete_order' payments.id %}" class="btn btn-outline-dark">Cancel</a></td>
+                <th scope="row">{{ payment.id }}</th>
+                <td>{{ payment.title }}</td>
+                <td>{{ payment.vendor.username }}</td>
+                <td>{{ payment.city}}</td>
+                <td>₹{{ payment.amount | intcomma }}</td>
+                <td>{{ payment.created_date.date}}</td>
+                <td>{{ payment.event_date.date}}</td>
+                <td><a href="{% url 'delete_order' payment.id %}" class="btn btn-outline-dark">Cancel</a></td>
             </tr>
             {% endfor %}
         </tbody>

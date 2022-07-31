@@ -24,13 +24,9 @@ def login(request):
         else:
             messages.error(request, 'Something went wrong !')
             return redirect('login')
-
-
     return render(request, 'accounts/login.html')
 
 def register(request):
-    
-
     if request.method == 'POST':
         firstname = request.POST['firstname']
         lastname = request.POST['lastname']
@@ -39,7 +35,7 @@ def register(request):
         password = request.POST['password']
         confirm_password = request.POST['confirm_password']
         is_vendor = request.POST.get('is_vendor')
-        service_type = request.POST['service_type']
+        service_type = request.POST.get('service_type')
         if password == confirm_password:
             if User.objects.filter(username=username).exists():
                 messages.error(request, 'Username already exists!')
@@ -69,20 +65,27 @@ def register(request):
 
 
 def dashboard(request):
-    payments = Order.objects.order_by('-created_date').filter(user_id=request.user.id)
+
     vendors = Vendor.objects.filter(user=request.user.id)
     states = Service.objects.values_list('state', flat=True).distinct()
     if vendors:
         is_vendor = True
         vendor = vendors[0]
+        payments = Order.objects.order_by('-created_date').filter(vendor_id=request.user.id)
+        for payment in payments:
+            user = User.objects.get(id=payment.user_id)
+            setattr(payment, 'user', user)
+            payment.amount = payment.amount*0.9
     else:
         is_vendor = False
         vendor = None
-
+        payments = Order.objects.order_by('-created_date').filter(user_id=request.user.id)
+        for payment in payments:
+            vendor = User.objects.get(id=payment.vendor_id)
+            setattr(payment, 'vendor', vendor)
     data = {
         'payments' : payments,
         'is_vendor': is_vendor,
-        'vendor' : vendor,
         'states' : states,
     }
     return render(request, 'accounts/dashboard.html', data)

@@ -27,6 +27,7 @@
 <!-- Car details page start -->
 <div class="car-details-page content-area-6">
     <div class="container">
+        {% include 'includes/messages.html' %}
         <div class="row">
             <div class="col-lg-8 col-md-12 col-xs-12">
                 <div class="car-details-section">
@@ -209,7 +210,7 @@
                                 {% csrf_token %}
                                 {% if user.is_authenticated %}
                                 <input type="hidden" name="user_id" value="{{user.id}}">
-                                <input type="hidden" name="vendor_id" value="{{user.id}}">
+                                <input type="hidden" name="vendor_id" value="{{single_service.vendor_id}}">
                                 {% else %}
                                 <input type="hidden" name="user_id" value="0">
                                 {% endif %}
@@ -243,11 +244,11 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="name" class="col-form-label">Bookimg Information</label>
+                                    <label for="name" class="col-form-label">Booking Information</label>
                                     <div class="row">
-                                      <!-- <div class="col">
+                                      <div class="col">
                                         <input type="date" name="event_date" class="form-control" required>
-                                      </div> -->
+                                      </div>
                                       <div class="col">
                                           <input type="text" name="amount" class="form-control" placeholder="Amount" value="{{single_service.featured_package_price}}" required>
                                         </div>

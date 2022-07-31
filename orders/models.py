@@ -9,6 +9,7 @@ class Order(models.Model):
     phone = models.CharField(max_length=100)
     state = models.CharField(max_length=50)
     city = models.CharField(max_length=50)
+    event_date = models.DateTimeField(default=datetime.now)
     title = models.CharField(max_length=50, blank=True)
     service_id = models.IntegerField(default=1)
     vendor_id = models.IntegerField(default=1)

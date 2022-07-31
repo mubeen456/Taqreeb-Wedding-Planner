@@ -3,20 +3,14 @@
 <header class="main-header sticky-header header-with-top">
     <div class="container">
         <nav class="navbar navbar-expand-lg navbar-light">
-            <a class="navbar-brand company-logo" href="{% url 'home' %}">
-                <!-- <img src="img/logos/logo.png" alt="logo"> -->
-                <img src="" alt="WZONE">
+            <a class="" href="{% url 'home' %}">
+                <img src="{% static 'img/logos/logo.png' %}" alt="WZONE">
             </a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="fa fa-bars"></span>
             </button>
             <div class="navbar-collapse collapse w-100" id="navbar">
                 <ul class="navbar-nav ml-auto">
-                    <!-- <li class="nav-item">
-                        <a class="nav-link dropdown-toggle" href="" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Home
-                        </a>
-                    </li> -->
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'home' %}">
                             Home
@@ -29,16 +23,16 @@
                             </a>
                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                 <a class="dropdown-item" href="{% url 'services'%}">All Services</a>
-                                <a class="dropdown-item" href="search?keyword=&service_type=Photographer">Photographer</a>
-                                <a class="dropdown-item" href="search?keyword=&service_type=Venue">Venue</a>
-                                <a class="dropdown-item" href="search?keyword=&service_type=Caterer">Caterer</a>
-                                <a class="dropdown-item" href="search?keyword=&service_type=Decorator">Decorator</a>
-                                <a class="dropdown-item" href="search?keyword=&service_type=Makeup">Makeup</a>
-                                <a class="dropdown-item" href="search?keyword=&service_type=Mehndi">Mehndi</a>
-                                <a class="dropdown-item" href="search?keyword=&service_type=Pandit">Pandit</a>
-                                <a class="dropdown-item" href="search?keyword=&service_type=Transport">Transport</a>
-                                <a class="dropdown-item" href="search?keyword=&service_type=DJ">DJ</a>
-                                <a class="dropdown-item" href="search?keyword=&service_type=Wedding+planner">Wedding planner</a>
+                                <a class="dropdown-item" href="../search?keyword=&service_type=Photographer">Photographer</a>
+                                <a class="dropdown-item" href="../search?keyword=&service_type=Venue">Venue</a>
+                                <a class="dropdown-item" href="../search?keyword=&service_type=Caterer">Caterer</a>
+                                <a class="dropdown-item" href="../search?keyword=&service_type=Decorator">Decorator</a>
+                                <a class="dropdown-item" href="../search?keyword=&service_type=Makeup">Makeup</a>
+                                <a class="dropdown-item" href="../search?keyword=&service_type=Mehndi">Mehndi</a>
+                                <a class="dropdown-item" href="../search?keyword=&service_type=Pandit">Pandit</a>
+                                <a class="dropdown-item" href="../search?keyword=&service_type=Transport">Transport</a>
+                                <a class="dropdown-item" href="../search?keyword=&service_type=DJ">DJ</a>
+                                <a class="dropdown-item" href="../search?keyword=&service_type=Wedding+planner">Wedding planner</a>
                               </div>
 
 

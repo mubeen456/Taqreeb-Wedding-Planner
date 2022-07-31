@@ -346,7 +346,7 @@ input[type=checkbox]:checked + label:before {
 
 .pricing-1 .plan-header .plan-price {
     color: #f34c68;
-}
+}z
 
 .bootstrap-select.btn-group.show-tick .dropdown-menu li.selected a span.check-mark {
     color:#f34c68;

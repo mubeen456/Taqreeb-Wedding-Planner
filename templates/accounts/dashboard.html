@@ -41,6 +41,7 @@
                         <th scope="col">#</th>
                         <th scope="col">Service Name</th>
                         <th scope="col">Customer</th>
+                        <th scope="col">Phone</th>
                         <th scope="col">Location</th>
                         <th scope="col">Amount</th>
                         <th scope="col">Event Date</th>
@@ -53,9 +54,10 @@
                         <th scope="row">{{ payment.id }}</th>
                         <td>{{ payment.title }}</td>
                         <td>{{ payment.user.username }}</td>
+                        <td>{{ payment.phone }}</td>
                         <td>{{ payment.city}}</td>
                         <td>₹{{ payment.amount | intcomma }}0</td>
-                        <td>{{ payment.event_date}}</td>
+                        <td>{{ payment.event_date.date}}</td>
                         <td><a href="{% url 'delete_order' payment.id %}" class="btn btn-outline-dark">Cancel</a></td>
                     </tr>
                     {% endfor %}

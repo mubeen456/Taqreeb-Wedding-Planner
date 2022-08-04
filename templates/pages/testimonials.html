@@ -62,12 +62,10 @@
     </div>
 </div>
 <div class="col-md-12 text-center">
-    {% if user.is_authenticated %}
+    {% if user.is_authenticated and not is_vendor %} 
     <button class="btn btn-outline-danger my-2" data-toggle="modal" data-target="#inquiryModal"> Add Testimonial</button>
     {% endif %}
 </div>
-
-               
 
 <!-- Testimonial center strat -->
 <div class="about-car content-area-5">

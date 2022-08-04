@@ -65,7 +65,6 @@ def register(request):
 
 
 def dashboard(request):
-
     vendors = Vendor.objects.filter(user=request.user.id)
     states = Service.objects.values_list('state', flat=True).distinct()
     if vendors:
@@ -87,8 +86,58 @@ def dashboard(request):
         'payments' : payments,
         'is_vendor': is_vendor,
         'states' : states,
+        'vendor' : vendor,
     }
     return render(request, 'accounts/dashboard.html', data)
+
+def profile(request):
+    vendors = Vendor.objects.filter(user=request.user.id)
+    states = Service.objects.values_list('state', flat=True).distinct()
+    if vendors:
+        is_vendor = True
+        vendor = vendors[0]
+        payments = Order.objects.order_by('-created_date').filter(vendor_id=request.user.id)
+        for payment in payments:
+            user = User.objects.get(id=payment.user_id)
+            setattr(payment, 'user', user)
+            payment.amount = payment.amount*0.9
+    else:
+        is_vendor = False
+        vendor = None
+        payments = Order.objects.order_by('-created_date').filter(user_id=request.user.id)
+        for payment in payments:
+            vendor = User.objects.get(id=payment.vendor_id)
+            setattr(payment, 'vendor', vendor)
+    data = {
+        'payments' : payments,
+        'is_vendor': is_vendor,
+        'states' : states,
+        'vendor' : vendor,
+    }
+    return render(request, 'accounts/profile.html', data)
+
+def update_profile(request):
+    if request.method != "POST":
+        messages.error(request, "Invalid Method!")
+        return redirect('profile')
+    else:
+        first_name = request.POST.get('firstname')
+        last_name = request.POST.get('lastname')
+        password = request.POST.get('password')
+
+        try:
+            user = User.objects.get(id=request.user.id)
+            user.first_name = first_name
+            user.last_name = last_name
+            if password != None and password != "":
+                user.set_password(password)
+            auth.login(request, user)
+            messages.success(request, "Profile Updated Successfully")
+            user.save()
+            return redirect('profile')
+        except:
+            messages.error(request, "Failed to Update Profile")
+            return redirect('profile')
 
 def logout(request):
     if request.method == 'POST':

@@ -1,5 +1,6 @@
 from django.db import models
 from datetime import datetime
+from ckeditor.fields import RichTextField
 
 # Create your models here.
 
@@ -41,8 +42,8 @@ class Service (models.Model):
     service_photo_2 = models.FileField(upload_to='photos/%y/%m/%d/', blank=True)
     service_photo_3 = models.FileField(upload_to='photos/%y/%m/%d/', blank=True)
     service_photo_4 = models.FileField(upload_to='photos/%y/%m/%d/', blank=True)
-    description = models.TextField(max_length=1000, blank=True)
-    other_details = models.TextField(max_length=500, blank=True)
+    description = RichTextField()
+    other_details = RichTextField()
     is_featured = models.BooleanField(default=False)
     created_date = models.DateTimeField(default=datetime.now, blank=True)
 

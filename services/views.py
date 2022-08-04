@@ -23,9 +23,11 @@ def services(request):
 
 
 def service_detail(request, id):
+    services = Service.objects.all()
     single_service = get_object_or_404(Service, pk=id)
     data = {
         'single_service' : single_service,
+        'services' : services,
     }
     return render(request, 'pages/service_detail.html', data)
 

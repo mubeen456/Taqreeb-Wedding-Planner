@@ -346,7 +346,7 @@ input[type=checkbox]:checked + label:before {
 
 .pricing-1 .plan-header .plan-price {
     color: #f34c68;
-}
+}z
 
 .bootstrap-select.btn-group.show-tick .dropdown-menu li.selected a span.check-mark {
     color:#f34c68;
@@ -405,11 +405,11 @@ footer .footer-item .contact-info li label a:hover {
 }
 
 .main-header .navbar-expand-lg .navbar-nav .nav-link:hover {
-    color: #000000;
+    color:#f34c68;
 }
 
 .sh-3 .navbar-expand-lg .navbar-nav .nav-link:hover {
-    color: #000000;
+    color: #515151;
 }
 
 .banner .banner-slider-inner h1 span{
@@ -665,7 +665,7 @@ li.active.filtr-button.filtr a{
 }
 
 .tabbing-box .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
-    background-color:#161414;
+    background-color:#f34c68;
 }
 
 .tabbing-box .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link:hover {

@@ -9,6 +9,9 @@ from services.models import Service
 from accounts.models import Vendor
 # Create your views here.
 
+def handler404(request, exception=None):
+    return render(request, 'includes/404.html')
+
 def home(request):
     teams = Team.objects.all()
     featured_services = Service.objects.order_by('-created_date').filter(is_featured=True)
@@ -36,8 +39,17 @@ def about(request):
     return render(request, 'pages/about.html', data)
 
 def testimonials(request):
+    vendors = Vendor.objects.filter(user=request.user.id)
     reviews = Review.objects.all().filter(is_featured=True)
+    if vendors:
+        is_vendor = True
+        vendor = vendors[0]
+    else:
+        is_vendor = False
+        vendor = None
     data = {
+        'is_vendor': is_vendor,
+        'vendor' : vendor,
         'reviews' : reviews,
     }
     return render(request, 'pages/testimonials.html', data)

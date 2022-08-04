@@ -4892,7 +4892,7 @@ footer {
 
 /** Coming soon start **/
 .coming-soon {
-    background: rgba(0, 0, 0, 0.04) url(../img/images/img_bg_5.jpg) top left repeat;
+    background: rgba(0, 0, 0, 0.04) url(../img/car-1.jpg) top left repeat;
     background-size: cover;
     top: 0;
     width: 100%;
@@ -6068,7 +6068,7 @@ footer {
 
 /** Sub Banner start **/
 .sub-banner {
-    background: rgba(0, 0, 0, 0.04) url(../img/images/couple-1.jpg) top left repeat;
+    background: rgba(0, 0, 0, 0.04) url(../img/car-1.jpg) top left repeat;
     background-size: cover;
     height: 360px;
     background-position: center center;
@@ -6176,7 +6176,7 @@ footer {
 
 /** Details banner start **/
 .details-banner{
-    background: rgba(0, 0, 0, 0.04) url(../img/images/img_bg_5.jpg) top left repeat;
+    background: rgba(0, 0, 0, 0.04) url(../img/car-11.jpg) top left repeat;
     background-size: cover;
     height: 550px;
     background-position: center center;
@@ -8168,7 +8168,7 @@ table {
         top: 49px;
         z-index: 9999;
         width: 100%;
-        background: rgba(12,12,12,0.1);
+        background: #f34c68;
     }
 
     .mh-4{

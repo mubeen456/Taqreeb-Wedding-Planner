@@ -22,6 +22,8 @@ from django.conf.urls.static import static
 from django.views.static import serve
 from django.conf.urls import url
 
+handler404 = 'pages.views.handler404'
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('pages.urls')),

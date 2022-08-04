@@ -1,4 +1,5 @@
 import datetime
+from datetime import date
 from django.utils.timezone import utc
 from django.shortcuts import render, redirect
 from django.contrib import messages, auth
@@ -23,8 +24,11 @@ def payment(request):
         phone = request.POST['phone']
         amount = request.POST['amount']
         event_date = request.POST['event_date']
-
-
+        curr = event_date
+        back = date.today()
+        # if curr < back:
+        #     messages.error(request, 'You can not book in back date !')
+        #     return redirect('services')
 
         if Order.objects.filter(service_id=service_id).exists():
                 messages.error(request, 'You already booked!')

@@ -49,22 +49,22 @@
                             <div class="active item carousel-item" data-slide-number="0">
                                 <img src="{{ single_service.service_photo.url }}" class="img-fluid" alt="slider-car">
                             </div>
-                            {% if services.service_photo_1 %}
+                            {% if single_service.service_photo_1 %}
                             <div class="item carousel-item" data-slide-number="1">
                                 <img src="{{ single_service.service_photo_1.url }}" class="img-fluid" alt="slider-car">
                             </div>
                             {% endif %}
-                            {% if services.service_photo_2 %}
+                            {% if single_service.service_photo_2 %}
                             <div class="item carousel-item" data-slide-number="2">
                                 <img src="{{ single_service.service_photo_2.url }}" class="img-fluid" alt="slider-car">
                             </div>
                             {% endif %}
-                            {% if services.service_photo_3 %}
+                            {% if single_service.service_photo_3 %}
                             <div class="item carousel-item" data-slide-number="4">
                                 <img src="{{ single_service.service_photo_3.url }}" class="img-fluid" alt="slider-car">
                             </div>
                             {% endif %}
-                            {% if services.service_photo_4 %}
+                            {% if single_service.service_photo_4 %}
                             <div class="item carousel-item" data-slide-number="5">
                                 <img src="{{ single_service.service_photo_4.url }}" class="img-fluid" alt="slider-car">
                             </div>
@@ -78,28 +78,28 @@
                                         <img src="{{ single_service.service_photo.url }}" class="img-fluid" alt="small-car">
                                     </a>
                                 </li>
-                                {% if services.service_photo_1 %}
+                                {% if single_service.service_photo_1 %}
                                 <li class="list-inline-item">
                                     <a id="carousel-selector-1" data-slide-to="1" data-target="#carDetailsSlider">
                                         <img src="{{ single_service.service_photo_1.url }}" class="img-fluid" alt="small-car">
                                     </a>
                                 </li>
                                 {% endif %}
-                                {% if services.service_photo_2 %}
+                                {% if single_service.service_photo_2 %}
                                 <li class="list-inline-item">
                                     <a id="carousel-selector-2" data-slide-to="2" data-target="#carDetailsSlider">
                                         <img src="{{ single_service.service_photo_2.url }}" class="img-fluid" alt="small-car">
                                     </a>
                                 </li>
                                 {% endif %}
-                                {% if services.service_photo_3 %}
+                                {% if single_service.service_photo_3 %}
                                 <li class="list-inline-item">
                                     <a id="carousel-selector-3" data-slide-to="3" data-target="#carDetailsSlider">
                                         <img src="{{ single_service.service_photo_3.url }}" class="img-fluid" alt="small-car">
                                     </a>
                                 </li>
                                 {% endif %}
-                                {% if services.service_photo_4 %}
+                                {% if single_service.service_photo_4 %}
                                 <li class="list-inline-item">
                                     <a id="carousel-selector-4" data-slide-to="4" data-target="#carDetailsSlider">
                                         <img src="{{ single_service.service_photo_4.url }}" class="img-fluid" alt="small-car">
@@ -126,13 +126,10 @@
                                     <h3 class="heading-2">
                                         Description
                                     </h3>
-                                    <p>{{ single_service.description }}</p>
+                                    <p>{{ single_service.description | safe }}</p>
 
                                     <br>
                                     <hr>
-                                    <h3 class="heading-2">
-                                        Guests Capacity
-                                    </h3>
                                     <!-- <p>{{ single_service.guests }} Guest</p> -->
                                     <hr>
                                 </div>
@@ -144,7 +141,7 @@
                                         <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
                                             <ul>
                                                 <li>
-                                                    {{ single_service.other_details }}
+                                                    {{ single_service.other_details | safe }}
                                                 </li>
                                             
                                             </ul>
@@ -183,14 +180,9 @@
                                 <span>Country:</span>India
                             </li>
                             <li>
-                                <span>Published by :</span> Admin
-                            </li>
-                            <li>
                                 <span>Published on :</span>{{single_service.created_date.date }}
                             </li>
-                            <li>
-                                <!-- <span>Capacityof :</span>{{single_service.guests }} Guests -->
-                            </li>
+                         
                         </ul>
                     </div>
 
@@ -299,13 +291,13 @@
                         <h5 class="sidebar-title">Get a Question?</h5>
                         <ul class="contact-info">
                             <li>
-                                <i class="flaticon-pin"></i>20/F Green Road, Dhanmondi
+                                <i class="flaticon-pin"></i>20/F Green Road, India
                             </li>
                             <li>
-                                <i class="flaticon-mail"></i><a href="mailto:info@themevessel.com">info@wzone.com</a>
+                                <i class="flaticon-mail"></i><a href="">info@wzone.com</a>
                             </li>
                             <li>
-                                <i class="flaticon-phone"></i><a href="tel:+0477-85x6-552">+91 9753531615</a>
+                                <i class="flaticon-phone"></i><a href="">+91 9200000000</a>
                             </li>
                         </ul>
                         <div class="social-list clearfix">
